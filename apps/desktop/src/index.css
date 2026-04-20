@@ -1,0 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-stitch-primary: #e5989b;
+  --color-stitch-secondary: #b5838d;
+  --color-stitch-tertiary: #ffb4a2;
+  --color-stitch-neutral: #ffcdb2;
+  --color-stitch-text: #6d6875;
+  --color-stitch-action: #4d2c2c;
+  --color-stitch-surface: #fdf8f5;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Design tokens (also exposed to Tailwind via @theme). Action #4d2c2c ≈ 9.5:1 on white — WCAG AA for normal text, AAA for large UI type. */
+    --color-primary: #e5989b;
+    --color-secondary: #b5838d;
+    --color-tertiary: #ffb4a2;
+    --color-neutral: #ffcdb2;
+    --color-text: #6d6875;
+    --color-action: #4d2c2c;
+    --color-surface: #fdf8f5;
+  }
+
+  body {
+    @apply bg-stitch-surface text-stitch-text font-body antialiased min-h-screen;
+  }
+}
