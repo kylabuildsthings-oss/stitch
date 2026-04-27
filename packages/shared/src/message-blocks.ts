@@ -30,6 +30,14 @@ const confirmOptionSchema = z.object({
   variant: z.enum(["primary", "secondary"]).optional(),
 });
 
+const subscriptionListItemSchema = z.object({
+  id: z.string().min(1),
+  name: z.string(),
+  amountUsd: z.number().nonnegative(),
+  dueDateIso: z.string(),
+  status: z.enum(["pending", "paid", "snoozed"]),
+});
+
 export const messageBlockSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("text"),
@@ -78,6 +86,21 @@ export const messageBlockSchema = z.discriminatedUnion("type", [
     type: z.literal("itinerary_delta"),
     summary: z.string(),
     affectedDateIso: z.array(z.string()).optional(),
+  }),
+  z.object({
+    type: z.literal("subscription_list"),
+    items: z.array(subscriptionListItemSchema).min(1),
+  }),
+  z.object({
+    type: z.literal("payment_ping"),
+    subscriptionId: z.string().min(1),
+    title: z.string(),
+    body: z.string(),
+  }),
+  z.object({
+    type: z.literal("voice_status"),
+    listening: z.boolean(),
+    text: z.string(),
   }),
 ]);
 

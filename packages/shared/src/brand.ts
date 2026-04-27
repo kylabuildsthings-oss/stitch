@@ -2,4 +2,4 @@
 export const STITCH_APP_NAME = "Stitch" as const;
 
 /** Short product tagline for chrome and marketing surfaces. */
-export const STITCH_TAGLINE = "Local-first travel assistant" as const;
+export const STITCH_TAGLINE = "Always-on subscription approvals" as const;

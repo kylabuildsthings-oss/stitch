@@ -6,6 +6,7 @@ export const sessionSchema = z.object({
   title: z.string().min(1),
   createdAt: z.string().min(1),
   tripContext: tripContextSchema,
+  productMode: z.enum(["travel", "subscriptions"]).optional(),
 });
 
 export type Session = z.infer<typeof sessionSchema>;

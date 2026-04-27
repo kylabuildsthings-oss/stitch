@@ -1,13 +1,61 @@
 # Stitch
 
-Desktop travel assistant: chat-first UI with inline cards and itinerary context (see plan).
+Always-on desktop subscription manager that pings you before renewals and lets you approve payments with simulated voice + face MFA.
+
+## Why Stitch changed
+
+Stitch pivoted from travel booking to subscription payment control for a faster, payment-centric MVP:
+
+- Single dashboard for recurring subscriptions
+- Due-soon payment pings
+- Voice-triggered approval flow (`"approve"`)
+- Simulated face verification step before approval
+- Local-first desktop experience for demo speed and privacy
 
 ## Requirements
 
 - [Rust](https://rustup.rs/) (stable)
 - Node.js 20+ and npm
 
-## View in the browser while you build (recommended for UI work)
+## Quick start
+
+From the repository root:
+
+```bash
+cd "/Volumes/KYE SSD 2023/STITCH"
+npm install
+```
+
+Run desktop app (Tauri + Vite):
+
+```bash
+npm run dev
+```
+
+Run browser-only UI (no Tauri window):
+
+```bash
+npm run dev:browser
+```
+
+Browser URL: `http://localhost:1420/`
+
+## Product MVP features
+
+- `SubscriptionList`: upcoming renewals with approve actions
+- `PaymentPingPopup`: due-soon ping surface
+- `VoiceStatusIndicator`: simulated keyword listening state
+- `FaceAuthModal`: 2-second simulated face scan
+- `SettingsPanel`: voice toggle, face MFA toggle, auto-approve threshold
+- `PaymentHistory`: approved renewals and totals
+
+## Architecture
+
+- `apps/desktop`: Tauri 2 + React + TypeScript + Vite + Tailwind app shell
+- `packages/shared`: shared schemas/types/constants
+- `apps/desktop/src/fixtures/subscriptions.ts`: MVP subscription mock data
+
+## Development notes
 
 Use **Vite only** so Chrome, Safari, or Cursor’s simple browser can load the app. **Leave this terminal open** while you work.
 
@@ -48,31 +96,16 @@ Then close the dead terminal tab in Cursor (trash icon) and open a **new** termi
 
 ## Commands
 
-From the repository root (`/Volumes/KYE SSD 2023/STITCH`):
-
-```bash
-npm install
-npm run dev
-```
-
-| Command | Description |
-|--------|-------------|
-| `npm install` | Install all workspace dependencies |
-| `npm run dev` | **Desktop:** Tauri opens the Stitch window (starts Vite on port 1420 automatically) |
-| `npm run dev:ui` / `npm run dev:browser` | **Browser:** Vite only at http://localhost:1420 (no Tauri window) |
-| `npm run build` | Production web assets (`tsc` + `vite build`) |
-| `npm run tauri build` | Full desktop app bundle |
-| `npm run lint` | ESLint (`apps/desktop`) |
-| `npm run typecheck` | TypeScript check, no emit (`apps/desktop`) |
-| `npm run kill:dev` | Force-stop Vite / `stitch-desktop` on port 1420 when a session is stuck |
+- `npm install`: install workspace dependencies
+- `npm run dev`: desktop mode (Tauri window + Vite)
+- `npm run dev:ui` / `npm run dev:browser`: browser mode only
+- `npm run build`: production frontend build
+- `npm run tauri build`: desktop bundle build
+- `npm run lint`: lint desktop workspace
+- `npm run typecheck`: typecheck shared + desktop workspaces
+- `npm run kill:dev`: kill stuck Vite/Tauri process on port 1420
 
 `dev:ui` is run internally by Tauri as `beforeDevCommand`; run it manually only when you want the browser without a native window.
-
-## Layout
-
-- `apps/desktop` — Tauri 2 + React + TypeScript + Vite + Tailwind
-- `packages/shared` — shared types and constants for UI and future MCP mappers
-- `fixtures/` — scripted sessions (JSON/TS) for demos
 
 ## Session Persistence (v1 JSON)
 

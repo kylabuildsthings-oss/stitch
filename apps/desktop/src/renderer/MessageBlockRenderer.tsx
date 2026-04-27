@@ -1,14 +1,11 @@
 import type { MessageBlock } from "@stitch/shared";
 import {
   ConfirmButtonsStub,
-  FlightOptionsRowStub,
-  HotelCarouselStub,
-  ItineraryDeltaStub,
-  PaymentPromptStub,
-  RestaurantOptionsRow,
-  ReceiptCardStub,
+  PaymentPingStub,
+  SubscriptionListStub,
   TextBlockStub,
   ToolStatusStub,
+  VoiceStatusStub,
   type MessageBlockAction,
 } from "./message-block-stubs";
 
@@ -28,19 +25,15 @@ export function MessageBlockRenderer({
       return <TextBlockStub block={block} />;
     case "tool_status":
       return <ToolStatusStub block={block} />;
-    case "flight_options_row":
-      return <FlightOptionsRowStub block={block} onAction={onAction} />;
-    case "hotel_options_carousel":
-      return <HotelCarouselStub block={block} onAction={onAction} />;
-    case "restaurant_options_row":
-      return <RestaurantOptionsRow block={block} onAction={onAction} />;
-    case "payment_prompt":
-      return <PaymentPromptStub block={block} />;
-    case "receipt_card":
-      return <ReceiptCardStub block={block} />;
+    case "subscription_list":
+      return <SubscriptionListStub block={block} onAction={onAction} />;
+    case "payment_ping":
+      return <PaymentPingStub block={block} />;
+    case "voice_status":
+      return <VoiceStatusStub block={block} />;
     case "confirm_buttons":
       return <ConfirmButtonsStub block={block} onAction={onAction} />;
-    case "itinerary_delta":
-      return <ItineraryDeltaStub block={block} />;
+    default:
+      return null;
   }
 }

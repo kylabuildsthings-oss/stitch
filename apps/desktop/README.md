@@ -1,7 +1,40 @@
-# Tauri + React + Typescript
+# Stitch Desktop App
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+Desktop client for the redesigned Stitch MVP.
 
-## Recommended IDE Setup
+## Current MVP scope
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- Always-on subscription list with mock data.
+- Due-date ping flow with in-app popup and optional desktop notifications.
+- Simulated voice keyword approval ("approve").
+- Simulated face verification modal before payment approval.
+- Settings for voice activation, face MFA, and auto-approve thresholds.
+- Payment history view with approval records and totals.
+
+## Tech stack
+
+- Tauri 2
+- React + TypeScript
+- Vite
+- Tailwind CSS
+
+## Run
+
+From repo root:
+
+```bash
+npm run dev
+```
+
+Browser-only UI:
+
+```bash
+npm run dev:browser
+```
+
+## Validate
+
+```bash
+npm run typecheck
+npm run build
+```
